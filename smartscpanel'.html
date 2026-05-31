@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart AC Panel — Log In</title>
+<meta name="description" content="Sign in to your Smart AC Panel by Motiontron Corp.">
+<style>
+  :root{
+    --orange:#FF5C2E;
+    --orange-hover:#f24f22;
+    --green:#34c759;
+    --ink:#111111;
+    --muted:#6b7280;
+    --field:#f3f4f6;
+    --field-border:#ececec;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:
+      radial-gradient(900px 600px at 78% 30%, rgba(255,170,120,.22), transparent 60%),
+      radial-gradient(700px 500px at 18% 80%, rgba(120,210,160,.16), transparent 60%),
+      linear-gradient(135deg,#fdf7f2 0%,#ffffff 45%,#f6fbf7 100%);
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:100%;
+    max-width:560px;
+    background:var(--card);
+    border-radius:26px;
+    padding:56px 56px 44px;
+    box-shadow:0 40px 80px -24px rgba(40,30,20,.18), 0 8px 24px -12px rgba(0,0,0,.08);
+  }
+  .logo{
+    width:96px;height:96px;border-radius:50%;
+    margin:0 auto 28px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(150deg,#2fc862 0%,#9bbf3f 45%,#ff7a2e 100%);
+    box-shadow:0 10px 26px -8px rgba(255,120,46,.45);
+  }
+  .logo svg{width:42px;height:42px;color:#fff}
+  h1{
+    text-align:center;
+    font-size:clamp(34px,5vw,46px);
+    font-weight:800;
+    letter-spacing:-.5px;
+    line-height:1;
+    margin-bottom:14px;
+  }
+  .subtitle{
+    text-align:center;
+    color:var(--muted);
+    font-size:19px;
+    margin-bottom:40px;
+  }
+  .field{margin-bottom:24px}
+  .field label{
+    display:block;
+    font-weight:700;
+    font-size:17px;
+    margin-bottom:10px;
+  }
+  .field input{
+    width:100%;
+    padding:18px 18px;
+    font-size:16px;
+    font-family:inherit;
+    color:var(--ink);
+    background:var(--field);
+    border:1px solid var(--field-border);
+    border-radius:12px;
+    outline:none;
+    transition:border-color .18s, box-shadow .18s, background .18s;
+  }
+  .field input::placeholder{color:#9aa0a6}
+  .field input:focus{
+    background:#fff;
+    border-color:var(--orange);
+    box-shadow:0 0 0 4px rgba(255,92,46,.12);
+  }
+  .btn{
+    width:100%;
+    padding:19px;
+    margin-top:8px;
+    font-size:19px;
+    font-weight:700;
+    font-family:inherit;
+    color:#fff;
+    background:var(--orange);
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    transition:background .18s, transform .06s;
+  }
+  .btn:hover{background:var(--orange-hover)}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.7;cursor:default}
+  .signup{
+    text-align:center;
+    margin-top:30px;
+    color:var(--muted);
+    font-size:17px;
+  }
+  .signup a{color:var(--ink);font-weight:700;text-decoration:none}
+  .signup a:hover{text-decoration:underline}
+  .note{
+    text-align:center;
+    margin-top:18px;
+    min-height:20px;
+    font-size:14px;
+    color:var(--green);
+    opacity:0;
+    transition:opacity .25s;
+  }
+  .note.show{opacity:1}
+  @media(max-width:560px){
+    .card{padding:40px 26px 32px;border-radius:22px}
+    .subtitle{margin-bottom:32px}
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">
+      <!-- power symbol -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18.36 6.64A9 9 0 1 1 5.64 6.64"></path>
+        <line x1="12" y1="2" x2="12" y2="12"></line>
+      </svg>
+    </div>
+
+    <h1>SMART AC PANEL</h1>
+    <p class="subtitle">Welcome back</p>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="Enter your email" autocomplete="email">
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+    </div>
+
+    <button class="btn" id="loginBtn">Log In</button>
+
+    <p class="signup">Don't have a panel yet? <a href="#" id="signupLink">Reach out to an installer</a></p>
+    <p class="note" id="note"></p>
+  </main>
+
+<script>
+  /* ============================================================
+     CONFIG — change these two lines to point at your real pages.
+     loginRedirect  : where "Log In" sends people  (the Control Panel / product)
+     signupRedirect : where "Sign up" sends people (the installer / download page)
+     These can be a file in this same repo ("control-panel.html"),
+     a path ("/control"), or a full URL ("https://...").
+     ============================================================ */
+  var CONFIG = {
+    loginRedirect:  "control-panel.html",
+    signupRedirect: "install.html"
+  };
+
+  var btn = document.getElementById('loginBtn');
+  var note = document.getElementById('note');
+  var email = document.getElementById('email');
+  var pass = document.getElementById('password');
+
+  function showNote(msg, color){
+    note.textContent = msg;
+    note.style.color = color || 'var(--green)';
+    note.classList.add('show');
+  }
+
+  btn.addEventListener('click', function(){
+    if(!email.value || !pass.value){
+      showNote('Please enter your email and password.', '#e0533b');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Opening…';
+    window.location.href = CONFIG.loginRedirect;   // go straight into the product
+  });
+
+  // Enter key submits
+  [email, pass].forEach(function(el){
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter') btn.click(); });
+  });
+
+  document.getElementById('signupLink').addEventListener('click', function(e){
+    e.preventDefault();
+    window.location.href = CONFIG.signupRedirect;  // go to the installer / download
+  });
+</script>
+</body>
+</html>
